@@ -43,6 +43,21 @@ export default function App() {
   }
 
 
+  const createBook  = async () => {
+    try {
+      const request = await axios.post(endpointURL , {
+        name_of_author :"",
+        cover:"",
+        price_of_book: 0,
+        email_of_seller :"",
+      }) 
+    } catch (error) {
+      console.log(error);
+      
+    }
+  }
+
+
   return (
     <View style={styles.container}>
       <Text>Open up App.tsx to start working on your app!</Text>
