@@ -33,6 +33,15 @@ export default function App() {
   }
 
 
+  const deleteBookById = async () => {
+    try {
+      const respons = await axios.delete(`${endpointURL}/id`)
+    } catch (error) {
+      console.log(error);
+      
+    }
+  }
+
 
   return (
     <View style={styles.container}>
