@@ -1,7 +1,31 @@
+import axios from 'axios';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+
+
+
+
 export default function App() {
+
+  const [bookList , setBookList] = useState([]);
+  const endpointURL = "https://6b2ea096e8db50601fe22a21.mockapi.io/books"
+
+
+  const getListOfBooks = async() => {
+    try {
+       const response = await axios.get(endpointURL);
+       setBookList(response.data)
+    } catch (error) {
+      console.log(error);
+    }
+  } ;
+
+  
+
+
+
   return (
     <View style={styles.container}>
       <Text>Open up App.tsx to start working on your app!</Text>
