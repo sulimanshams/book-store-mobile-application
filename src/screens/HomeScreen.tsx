@@ -7,6 +7,9 @@ const HomeScreen = () => {
    return (
        <SafeAreaView>
            <BookCard />
+           <BookCard />
+           <BookCard />
+           <BookCard />
        </SafeAreaView>
    )
 }
