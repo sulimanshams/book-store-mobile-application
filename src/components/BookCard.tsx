@@ -3,23 +3,30 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import Feather from '@expo/vector-icons/Feather';
 
 
+interface BookProps {
+    bookName :string,
+    authorName:string,
+    price:string,
+    image:string
+}
 
-const BookCard = () => {
+
+const BookCard : React.FC<BookProps> = ({bookName , authorName , price , image}) => {
     return (
         <View style={styles.container}>
             
             {/* image section */}
 
             <Image  
-              source={{uri: "https://tse3.mm.bing.net/th/id/OIP.c7ux7eWedrwxbQDO7OZI-gHaL0?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"}}
+              source={{ uri: image }}
               style={styles.coverImage}
             />
 
             {/* Details Section */}
             <View  style={styles.details}>
-                    <Text style={styles.bookName}>Another Side Of The Moon</Text>
-                    <Text style={styles.authorName}>Shanon W Lucid</Text>
-                    <Text style={styles.price}>$25.00</Text>
+                    <Text style={styles.bookName}>{bookName}</Text>
+                    <Text style={styles.authorName}>{authorName}</Text>
+                    <Text style={styles.price}>{price}</Text>
 
 
             </View>
